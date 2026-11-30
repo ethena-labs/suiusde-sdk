@@ -10,7 +10,7 @@ importers:
     dependencies:
       '@mysten/codegen':
         specifier: ^0.12.7
-        version: 0.12.24
+        version: 0.12.26
       '@mysten/sui':
         specifier: ^2.29.0
         version: 2.39.1(typescript@5.9.3)
@@ -200,8 +200,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@gql.tada/cli-utils@1.9.4':
-    resolution: {integrity: sha512-xQ9M+2Xxjxhz9IJi+7IMU/aOsEtuSiSNb4OgDMBUC/8AcSpo2vDtx71Aodsaif4qSwuTb0YFVfDwC+ESqiZSHg==}
+  '@gql.tada/cli-utils@1.9.5':
+    resolution: {integrity: sha512-v/bp+YtSrN9SqekDIGYwvbUQjeh0OQcVcVQVdQ2+uT22ljlyfOP0I/Atl1l1S/CtQtkbMQblQ0c7xtnwWZnG1w==}
     peerDependencies:
       '@0no-co/graphqlsp': ^1.16.0
       '@gql.tada/svelte-support': 1.0.3
@@ -214,8 +214,8 @@ packages:
       '@gql.tada/vue-support':
         optional: true
 
-  '@gql.tada/internal@1.2.2':
-    resolution: {integrity: sha512-4lZcElPP6MC8Ct8KN70LR2WQsHjbAsyAmTGG09VsOPhx738UFIYaL0S1XiI2pqq2tj/sDs/y3b9jvKoWGL7iuQ==}
+  '@gql.tada/internal@1.3.0':
+    resolution: {integrity: sha512-PDxUsI+EVBZlD1orBYuyQ9aDDOB0InQSskATFTfloVID4+BMTvk1HLOW/X12sOftR3rw+0XSdt3uVT7A756Jvg==}
     peerDependencies:
       graphql: ^15.5.0 || ^16.0.0 || ^17.0.0
       typescript: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
@@ -228,12 +228,16 @@ packages:
   '@mysten/bcs@2.1.4':
     resolution: {integrity: sha512-ksfm0HGy82iDcuLaf4kAduaeTNqALH8D8WCdxxwU/L2Gpk4SnqoC7D8R4qMoMpCSkh56CFVG3Tme343Iz2P8PA==}
 
-  '@mysten/codegen@0.12.24':
-    resolution: {integrity: sha512-k019oFd6lAt1+IHgnnsuOjss/XsHCFQDMUQOYr4pYf/Lv1GVW+bkgIpav4o59mF1BByZ2qfTOktSe9+mhkFRHw==}
+  '@mysten/codegen@0.12.26':
+    resolution: {integrity: sha512-MMlp7+bp2P6QVnbhBfKlZIuooCGPV9AUaFOyQlIG0+C96WY4odJpGTcYmXGQMOVGPlXEg7gu9IQR1oLIRyQS5g==}
     hasBin: true
 
   '@mysten/sui@2.39.1':
     resolution: {integrity: sha512-cFhIn7WJcT6thzKlBO2OtqyLX5uigY/1IK0PRTa6o50Bcy0qLhacu+fjhqY7uHeXlXGrjc/kIsXs5o4KtPcieg==}
+    engines: {node: '>=22'}
+
+  '@mysten/sui@3.0.1':
+    resolution: {integrity: sha512-humKrLNPyScafqwbl2axfffWO9YVK3blAkxHJyBy4tid5CZ1P19NIRlHv659oa8DhR8KeGpCTeb9/8xcoIDKkQ==}
     engines: {node: '>=22'}
 
   '@mysten/utils@0.4.2':
@@ -311,8 +315,8 @@ packages:
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
     os: [darwin]
 
-  gql.tada@1.11.4:
-    resolution: {integrity: sha512-UQnhJUhSM0MV8cpcgjci/7ET8LnmHx9o9FtZqU4sH+ILiBVG5rnfXJzNdzTN+Y7MuCz6Pp3XE/VPEVqmO969jw==}
+  gql.tada@1.11.5:
+    resolution: {integrity: sha512-O9Wa+tvXnuocp5P/m/1RvPPV71weLq2KgmoYP4GzBwxxHB8QsrTdz9fWyBey89Phpzbi9hmy8AqyV9dO36sq/A==}
     hasBin: true
     peerDependencies:
       typescript: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
@@ -324,6 +328,9 @@ packages:
   js-yaml@5.5.0:
     resolution: {integrity: sha512-paNr4LFIFPjeeSmwNYdrb8FafLLG/Cr2Af3GjbsHJ5CxIjH4r0c2emlmRdAtpPAieP1gRVzk6buBbVP5gBMGAg==}
     hasBin: true
+
+  jsonc-parser@3.3.1:
+    resolution: {integrity: sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ==}
 
   poseidon-lite@0.3.0:
     resolution: {integrity: sha512-ilJj4MIve4uBEG7SrtPqUUNkvpJ/pLVbndxa0WvebcQqeIhe+h72JR4g0EvwchUzm9sOQDlOjiDNmRAgxNZl4A==}
@@ -382,13 +389,13 @@ snapshots:
 
   '@0no-co/graphqlsp@1.18.0(@typescript/typescript6@6.0.2)(graphql@17.1.0)':
     dependencies:
-      '@gql.tada/internal': 1.2.2(@typescript/typescript6@6.0.2)(graphql@17.1.0)
+      '@gql.tada/internal': 1.3.0(@typescript/typescript6@6.0.2)(graphql@17.1.0)
       graphql: 17.1.0
       typescript: '@typescript/typescript6@6.0.2'
 
   '@0no-co/graphqlsp@1.18.0(graphql@17.1.0)(typescript@5.9.3)':
     dependencies:
-      '@gql.tada/internal': 1.2.2(graphql@17.1.0)(typescript@5.9.3)
+      '@gql.tada/internal': 1.3.0(graphql@17.1.0)(typescript@5.9.3)
       graphql: 17.1.0
       typescript: 5.9.3
 
@@ -470,30 +477,32 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@gql.tada/cli-utils@1.9.4(@0no-co/graphqlsp@1.18.0(graphql@17.1.0)(typescript@5.9.3))(@typescript/typescript6@6.0.2)(graphql@17.1.0)':
+  '@gql.tada/cli-utils@1.9.5(@0no-co/graphqlsp@1.18.0(graphql@17.1.0)(typescript@5.9.3))(@typescript/typescript6@6.0.2)(graphql@17.1.0)':
     dependencies:
       '@0no-co/graphqlsp': 1.18.0(graphql@17.1.0)(typescript@5.9.3)
-      '@gql.tada/internal': 1.2.2(@typescript/typescript6@6.0.2)(graphql@17.1.0)
+      '@gql.tada/internal': 1.3.0(@typescript/typescript6@6.0.2)(graphql@17.1.0)
       graphql: 17.1.0
       typescript: '@typescript/typescript6@6.0.2'
 
-  '@gql.tada/cli-utils@1.9.4(@0no-co/graphqlsp@1.18.0(graphql@17.1.0)(typescript@5.9.3))(graphql@17.1.0)(typescript@5.9.3)':
+  '@gql.tada/cli-utils@1.9.5(@0no-co/graphqlsp@1.18.0(graphql@17.1.0)(typescript@5.9.3))(graphql@17.1.0)(typescript@5.9.3)':
     dependencies:
       '@0no-co/graphqlsp': 1.18.0(graphql@17.1.0)(typescript@5.9.3)
-      '@gql.tada/internal': 1.2.2(graphql@17.1.0)(typescript@5.9.3)
+      '@gql.tada/internal': 1.3.0(graphql@17.1.0)(typescript@5.9.3)
       graphql: 17.1.0
       typescript: 5.9.3
 
-  '@gql.tada/internal@1.2.2(@typescript/typescript6@6.0.2)(graphql@17.1.0)':
+  '@gql.tada/internal@1.3.0(@typescript/typescript6@6.0.2)(graphql@17.1.0)':
     dependencies:
       '@0no-co/graphql.web': 1.3.4(graphql@17.1.0)
       graphql: 17.1.0
+      jsonc-parser: 3.3.1
       typescript: '@typescript/typescript6@6.0.2'
 
-  '@gql.tada/internal@1.2.2(graphql@17.1.0)(typescript@5.9.3)':
+  '@gql.tada/internal@1.3.0(graphql@17.1.0)(typescript@5.9.3)':
     dependencies:
       '@0no-co/graphql.web': 1.3.4(graphql@17.1.0)
       graphql: 17.1.0
+      jsonc-parser: 3.3.1
       typescript: 5.9.3
 
   '@graphql-typed-document-node/core@3.2.0(graphql@17.1.0)':
@@ -505,10 +514,10 @@ snapshots:
       '@mysten/utils': 0.4.2
       '@scure/base': 2.4.0
 
-  '@mysten/codegen@0.12.24':
+  '@mysten/codegen@0.12.26':
     dependencies:
       '@mysten/bcs': 2.1.4
-      '@mysten/sui': 2.39.1(@typescript/typescript6@6.0.2)
+      '@mysten/sui': 3.0.1(@typescript/typescript6@6.0.2)
       '@stricli/auto-complete': 1.3.0
       '@stricli/core': 1.3.0
       '@types/node': 26.6.6
@@ -520,29 +529,6 @@ snapshots:
     transitivePeerDependencies:
       - '@gql.tada/svelte-support'
       - '@gql.tada/vue-support'
-
-  '@mysten/sui@2.39.1(@typescript/typescript6@6.0.2)':
-    dependencies:
-      '@graphql-typed-document-node/core': 3.2.0(graphql@17.1.0)
-      '@mysten/bcs': 2.1.4
-      '@mysten/utils': 0.4.2
-      '@noble/curves': 2.4.0
-      '@noble/hashes': 2.4.0
-      '@noble/post-quantum': 0.7.1
-      '@protobuf-ts/grpcweb-transport': 2.11.1
-      '@protobuf-ts/runtime': 2.11.1
-      '@protobuf-ts/runtime-rpc': 2.11.1
-      '@scure/base': 2.4.0
-      '@scure/bip32': 2.4.0
-      '@scure/bip39': 2.4.0
-      gql.tada: 1.11.4(@typescript/typescript6@6.0.2)(graphql@17.1.0)
-      graphql: 17.1.0
-      poseidon-lite: 0.3.0
-      valibot: 1.5.0(@typescript/typescript6@6.0.2)
-    transitivePeerDependencies:
-      - '@gql.tada/svelte-support'
-      - '@gql.tada/vue-support'
-      - typescript
 
   '@mysten/sui@2.39.1(typescript@5.9.3)':
     dependencies:
@@ -558,10 +544,33 @@ snapshots:
       '@scure/base': 2.4.0
       '@scure/bip32': 2.4.0
       '@scure/bip39': 2.4.0
-      gql.tada: 1.11.4(graphql@17.1.0)(typescript@5.9.3)
+      gql.tada: 1.11.5(graphql@17.1.0)(typescript@5.9.3)
       graphql: 17.1.0
       poseidon-lite: 0.3.0
       valibot: 1.5.0(typescript@5.9.3)
+    transitivePeerDependencies:
+      - '@gql.tada/svelte-support'
+      - '@gql.tada/vue-support'
+      - typescript
+
+  '@mysten/sui@3.0.1(@typescript/typescript6@6.0.2)':
+    dependencies:
+      '@graphql-typed-document-node/core': 3.2.0(graphql@17.1.0)
+      '@mysten/bcs': 2.1.4
+      '@mysten/utils': 0.4.2
+      '@noble/curves': 2.4.0
+      '@noble/hashes': 2.4.0
+      '@noble/post-quantum': 0.7.1
+      '@protobuf-ts/grpcweb-transport': 2.11.1
+      '@protobuf-ts/runtime': 2.11.1
+      '@protobuf-ts/runtime-rpc': 2.11.1
+      '@scure/base': 2.4.0
+      '@scure/bip32': 2.4.0
+      '@scure/bip39': 2.4.0
+      gql.tada: 1.11.5(@typescript/typescript6@6.0.2)(graphql@17.1.0)
+      graphql: 17.1.0
+      poseidon-lite: 0.3.0
+      valibot: 1.5.0(@typescript/typescript6@6.0.2)
     transitivePeerDependencies:
       - '@gql.tada/svelte-support'
       - '@gql.tada/vue-support'
@@ -665,24 +674,24 @@ snapshots:
   fsevents@2.3.3:
     optional: true
 
-  gql.tada@1.11.4(@typescript/typescript6@6.0.2)(graphql@17.1.0):
+  gql.tada@1.11.5(@typescript/typescript6@6.0.2)(graphql@17.1.0):
     dependencies:
       '@0no-co/graphql.web': 1.3.4(graphql@17.1.0)
       '@0no-co/graphqlsp': 1.18.0(@typescript/typescript6@6.0.2)(graphql@17.1.0)
-      '@gql.tada/cli-utils': 1.9.4(@0no-co/graphqlsp@1.18.0(graphql@17.1.0)(typescript@5.9.3))(@typescript/typescript6@6.0.2)(graphql@17.1.0)
-      '@gql.tada/internal': 1.2.2(@typescript/typescript6@6.0.2)(graphql@17.1.0)
+      '@gql.tada/cli-utils': 1.9.5(@0no-co/graphqlsp@1.18.0(graphql@17.1.0)(typescript@5.9.3))(@typescript/typescript6@6.0.2)(graphql@17.1.0)
+      '@gql.tada/internal': 1.3.0(@typescript/typescript6@6.0.2)(graphql@17.1.0)
       typescript: '@typescript/typescript6@6.0.2'
     transitivePeerDependencies:
       - '@gql.tada/svelte-support'
       - '@gql.tada/vue-support'
       - graphql
 
-  gql.tada@1.11.4(graphql@17.1.0)(typescript@5.9.3):
+  gql.tada@1.11.5(graphql@17.1.0)(typescript@5.9.3):
     dependencies:
       '@0no-co/graphql.web': 1.3.4(graphql@17.1.0)
       '@0no-co/graphqlsp': 1.18.0(graphql@17.1.0)(typescript@5.9.3)
-      '@gql.tada/cli-utils': 1.9.4(@0no-co/graphqlsp@1.18.0(graphql@17.1.0)(typescript@5.9.3))(graphql@17.1.0)(typescript@5.9.3)
-      '@gql.tada/internal': 1.2.2(graphql@17.1.0)(typescript@5.9.3)
+      '@gql.tada/cli-utils': 1.9.5(@0no-co/graphqlsp@1.18.0(graphql@17.1.0)(typescript@5.9.3))(graphql@17.1.0)(typescript@5.9.3)
+      '@gql.tada/internal': 1.3.0(graphql@17.1.0)(typescript@5.9.3)
       typescript: 5.9.3
     transitivePeerDependencies:
       - '@gql.tada/svelte-support'
@@ -694,6 +703,8 @@ snapshots:
   js-yaml@5.5.0:
     dependencies:
       argparse: 3.0.4
+
+  jsonc-parser@3.3.1: {}
 
   poseidon-lite@0.3.0: {}
 
