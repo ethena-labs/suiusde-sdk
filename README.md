@@ -27,6 +27,10 @@ pnpm install
 
 ## Commands
 
+Amounts are plain decimals (e.g. `1.000001`) with up to six decimal places and
+are converted to base units exactly. The input amount must be greater than
+zero; `min_amount_out` may be zero.
+
 ### Mint
 
 Mint SUI_USDE tokens by providing USDC collateral.
