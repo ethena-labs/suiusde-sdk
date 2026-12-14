@@ -28,7 +28,7 @@ export type OrderOptions = {
   /// The minimum amount out for the order.
   /// For mints, the precision must be 6 decimals
   /// For redeems, the precision must match the precision of the collateral.
-  minAmountOut: number;
+  minAmountOut: number | bigint;
   /// The nonce for the order. Must be unique.
   nonce: string;
   /// The collateral type to use for the order (on either direction)

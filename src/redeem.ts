@@ -1,8 +1,9 @@
 import { Transaction } from "@mysten/sui/transactions";
-import { DECIMALS, MAINNET_CONSTANTS } from "./utils/constants.js";
+import { MAINNET_CONSTANTS } from "./utils/constants.js";
 import { SuiUSDE, type OrderOptions } from "./suiusde.js";
 import { getClient, prepareMultisigTx } from "./utils/transaction.js";
 import { getCoin } from "./utils/coin.js";
+import { parseAmount } from "./utils/amount.js";
 
 /// Generate the tx data to redeem SUI_USDE tokens for USDC collateral.
 const redeemData = async () => {
@@ -29,12 +30,6 @@ const redeemData = async () => {
     process.exit(1);
   }
 
-  const amount = parseFloat(amountArg);
-  if (isNaN(amount) || amount <= 0) {
-    console.error("Invalid amount. Must be a positive number.");
-    process.exit(1);
-  }
-
   const expiryMinutes = parseFloat(expiryMsArg);
   if (isNaN(expiryMinutes) || expiryMinutes <= 0) {
     console.error("Invalid expiry. Must be a positive number of minutes.");
@@ -42,15 +37,18 @@ const redeemData = async () => {
   }
   const expiryMs = Date.now() + Math.floor(expiryMinutes * 60 * 1000);
 
-  const minAmountOut = parseFloat(minAmountOutArg);
-  if (isNaN(minAmountOut) || minAmountOut < 0) {
-    console.error("Invalid minAmountOut. Must be a non-negative number.");
+  // Convert to smallest unit (6 decimals) exactly, without floating point.
+  let amountRaw: bigint;
+  let minAmountOutRaw: bigint;
+  try {
+    amountRaw = parseAmount(amountArg, "amount");
+    minAmountOutRaw = parseAmount(minAmountOutArg, "minAmountOut", {
+      allowZero: true,
+    });
+  } catch (e) {
+    console.error((e as Error).message);
     process.exit(1);
   }
-
-  // Convert to smallest unit (6 decimals)
-  const amountRaw = BigInt(Math.floor(amount * 10 ** DECIMALS));
-  const minAmountOutRaw = Math.floor(minAmountOut * 10 ** DECIMALS);
 
   const tx = new Transaction();
   const constants = MAINNET_CONSTANTS;
@@ -59,9 +57,9 @@ const redeemData = async () => {
   const suiusdeClient = new SuiUSDE(constants, client);
 
   console.log("Benefactor address:", address);
-  console.log("Amount SUI_USDE:", amount);
+  console.log("Amount SUI_USDE:", amountArg);
   console.log("Expiry minutes:", expiryMinutes);
-  console.log("Min amount out (USDC):", minAmountOut);
+  console.log("Min amount out (USDC):", minAmountOutArg);
   console.log("Nonce:", nonce);
 
   tx.setGasPrice(1000);
